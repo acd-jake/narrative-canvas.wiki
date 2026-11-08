@@ -2,7 +2,9 @@
 
 Narrative Canvas adds a Theatre of the Mind presentation stage to Foundry Virtual Tabletop. Game Masters can prepare reusable narrative scenes and present backgrounds, handout images, actors, dialogue lines and audio without changing the active Foundry scene.
 
-This guide covers installation, configuration, scene preparation, Director Controls, the dialogue system with speech output, and the player experience. It describes the 0.13 feature set.
+For story-driven sessions, it offers an alternative to Foundry's usual map and tactical interface. The GM controls what players see and hear, presenting locations, characters, dialogue, handouts, and sound at the right moment. By bringing these controls together in one place, Narrative Canvas helps create an immersive roleplaying experience where the group can focus on the story instead of the technical setup.
+
+This guide covers installation, configuration, scene preparation, Director Controls, the dialogue system with speech output, and the player experience. It describes the 0.14 feature set.
 
 ## Requirements
 
@@ -158,7 +160,7 @@ Switch the dialogue system on in the Director toolbar. A control row appears bel
 - **Text input**: **Enter** sends the line, **Shift+Enter** inserts a line break.
 - **Speed**: a multiplier from ×0.5 to ×5, saved per user, that also adjusts the line currently shown.
 
-Actor lines fade in with the theme's subtitle look and show the speaker's name on the top edge (or the unknown-speaker label when the nameplate is hidden). Narrator lines are centered on the screen without a name. Only one line is shown at a time; the send button stays locked until the line has completely faded out. A click on a line fades it out early for everyone. Long text is height-limited and scrolls automatically.
+Actor lines fade in with the theme's subtitle look and show the speaker's name on the top edge (or the unknown-speaker label when the nameplate is hidden). Narrator lines are centered on the screen without a name. While a narrator line is revealed, the part that is already shown is centered vertically in the narrator bar, so the first line or paragraph appears in the middle. Then the text scrolls as it fills the bar: short texts that fit completely end vertically centered, longer texts end at the bottom of the bar. Only one line is shown at a time; the send button stays locked until the line has completely faded out. A click on a line fades it out early for everyone. Long text is height-limited and scrolls automatically.
 
 #### Speech output with Talking Actors
 
@@ -203,6 +205,14 @@ If a text in parentheses stands directly before the selection or the direct spee
 The text then appears in the input field as `(direction) text` and can be edited before it is sent.
 
 Speech output is possible when all of the following apply: the dialogue system is active, the voice toggle is on, the canvas is released to the players and Talking Actors is active. Otherwise the stage direction controls are hidden.
+
+#### Sending read-aloud text directly to the narrator line
+
+Read-aloud sections have a second button (scroll icon) next to the existing one. It sends the text of the section straight to the narrator line without going through the input field. The same action is available as the context menu entry **Send directly to the narrator line**, on the buttons of a read-aloud section and on selected text. If the line is still being shown, the action is ignored.
+
+When speech output is possible, the text is also read aloud with `/narrate` through Talking Actors. A leading text in parentheses is used as a stage direction, as described above.
+
+The buttons of read-aloud sections are semi-transparent and become clearly visible when the pointer is over them.
 
 The Journal Viewer has its own read-aloud controls. The Talking Actors read-aloud button and its context menu are therefore hidden in the Journal Viewer; in other journal windows they work as usual.
 
